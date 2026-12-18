@@ -119,7 +119,7 @@ abstract class ProjectGroup(val groupName: String, val parentGroup: Option[Proje
       require(
         parent.childGroups.contains(this),
         s"Group '$groupName' names '${parent.groupName}' as its parent, which does not hold it, so its projects " +
-          s"are not loaded: add a member such as `lazy val $groupName: ProjectGroup = ...` to '${parent.groupName}'"
+          s"are not loaded: add a member such as `lazy val $groupName: ProjectGroup = ...` to '${parent.groupName}'",
       )
     )
     Nil
@@ -154,7 +154,7 @@ abstract class ProjectGroup(val groupName: String, val parentGroup: Option[Proje
         childGroup.parentGroup.contains(this),
         s"Group '$groupName' holds group '${childGroup.groupName}', whose parent is " +
           s"${childGroup.parentGroup.fold("not set")(parent => s"'${parent.groupName}'")}: pass '$groupName' as " +
-          s"the parent of '${childGroup.groupName}'"
+          s"the parent of '${childGroup.groupName}'",
       )
     )
     members

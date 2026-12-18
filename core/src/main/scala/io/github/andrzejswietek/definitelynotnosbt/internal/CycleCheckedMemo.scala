@@ -1,8 +1,8 @@
 package io.github.andrzejswietek.definitelynotnosbt.internal
 
 import java.util.concurrent.atomic.AtomicReference
-import scala.util.control.Exception.ultimately
 import scala.util.{Failure, Success, Try}
+import scala.util.control.Exception.ultimately
 
 /**
  * Computes a value once and caches it. A request made by the computation itself fails with

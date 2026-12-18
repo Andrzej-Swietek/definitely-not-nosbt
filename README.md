@@ -186,6 +186,9 @@ Other differences:
 sbt core/test core/scripted crossproject/scripted
 ```
 
+Sources are formatted with scalafmt: `sbt scalafmtAll scalafmtSbt` formats them, `sbt scalafmtCheckAll scalafmtSbtCheck`
+checks them.
+
 The plugin is compiled against sbt 2.0.0 and its Scala version, so that meta-builds of every sbt 2 release can
 expand its macros; scripted tests run on the same sbt version. To run them on a newer sbt, add
 `"set core / scriptedSbt := \"2.1.3\""` and the same for `crossproject` before the scripted commands.
