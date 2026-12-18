@@ -17,8 +17,12 @@ inThisBuild(
     ),
     licenses := Seq("Apache-2.0" -> uri("https://www.apache.org/licenses/LICENSE-2.0")),
     developers := List(
-      Developer("Andrzej-Swietek", "Andrzej Świętek", "", uri("https://github.com/Andrzej-Swietek"))
+      Developer("Andrzej-Swietek", "Andrzej Świętek", "mr.andi321@gmail.com", uri("https://github.com/Andrzej-Swietek"))
     ),
+    versionScheme := Some("early-semver"),
+    publishTo := localStaging.value,
+    pomIncludeRepository := (_ => false),
+    usePgpKeyHex("AB4F0FED2DBA948A"),
   )
 )
 
