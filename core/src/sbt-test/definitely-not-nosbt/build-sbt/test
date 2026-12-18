@@ -1,0 +1,4 @@
+# bare settings of build.sbt reach every project, so the check runs in each of them
+> checkBuild
+> compile
+> docs/compile

@@ -1,0 +1,7 @@
+> checkCross
+> myproj-utilsJVM/compile
+> myproj-app/run
+# group settings reach every platform project of a cross project
+> myproj-utilsJVM/checkLeafSettings
+# a Project member replaces the platform project with the same id
+> myproj-utilsJVM/checkOverride

@@ -1,0 +1,9 @@
+# build.sbt holds the top-level group; sbt loads the whole hierarchy from it
+> checkLayout
+# the group is the root project's AutoPlugin: its buildSettings and derivedProjects apply
+> checkBuildSettings
+# the root aggregates every subproject, so this compiles them all
+> compile
+> myproj-barservice-impl/run
+# a child group's root aggregates its own subprojects
+> myproj-fooservice/compile
