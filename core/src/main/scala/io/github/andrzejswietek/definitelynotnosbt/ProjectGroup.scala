@@ -165,13 +165,11 @@ abstract class ProjectGroup(val groupName: String, val parentGroup: Option[Proje
       .settings(allRootProjectSettings*)
       .aggregate(aggregatedRefs*)
 
-  private def aggregatedRefs: Seq[ProjectReference] =
-    members
-      .flatMap {
-        case childGroup: ProjectGroup => Seq(childGroup.rootRef)
-        case member                   => member.componentProjects.map(project => LocalProject(project.id))
-      }
-      .distinct
+  private def aggregatedRefs: Seq[ProjectReference] = members.flatMap(aggregatedRefsOf).distinct
+
+  private def aggregatedRefsOf(member: CompositeProject): Seq[ProjectReference] = member match
+    case childGroup: ProjectGroup => Seq(childGroup.rootRef)
+    case other => other.componentProjects.map(project => LocalProject(project.id))
 
   /** Ancestor groups, outermost first. */
   private def ancestors: List[ProjectGroup] =

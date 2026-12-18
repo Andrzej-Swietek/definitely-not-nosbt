@@ -19,8 +19,8 @@ final class CycleCheckedMemo[A](cycleMessage: => String, compute: () => A):
   private def attempt: Try[A] =
     state.get match
       case State.Ready(value) => Success(value)
-      case State.Computing    => Failure(IllegalStateException(cycleMessage))
-      case State.Empty        => computeAndStore()
+      case State.Computing => Failure(IllegalStateException(cycleMessage))
+      case State.Empty => computeAndStore()
 
   private def computeAndStore(): Try[A] =
     state.set(State.Computing)
